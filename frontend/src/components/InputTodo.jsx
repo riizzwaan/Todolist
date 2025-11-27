@@ -17,7 +17,7 @@ const InputTodo = ({ onTodoAdded }) => {
       setError(null);
       
       const body = { description };
-      const response = await fetch("http://localhost:5000/todos", {
+      const response = await fetch("https://todolist-h8sq.onrender.com/todos", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),

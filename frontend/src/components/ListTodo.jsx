@@ -14,7 +14,7 @@ const ListTodos = ({ refreshSignal }) => {
   const getTodos = async () => {
     try {
       setLoading(true);
-      const response = await fetch("http://localhost:5000/todos");
+      const response = await fetch("https://todolist-h8sq.onrender.com/todos");
       if (!response.ok) throw new Error("Failed to fetch todos");
       const jsonData = await response.json();
       setTodos(jsonData);
@@ -31,7 +31,7 @@ const ListTodos = ({ refreshSignal }) => {
     if (!window.confirm("Are you sure you want to delete this todo?")) return;
 
     try {
-      const response = await fetch(`http://localhost:5000/todos/${id}`, {
+      const response = await fetch(`https://todolist-h8sq.onrender.com/todos/${id}`, {
         method: "DELETE",
       });
 
@@ -54,7 +54,7 @@ const ListTodos = ({ refreshSignal }) => {
         return;
       }
 
-      const response = await fetch(`http://localhost:5000/todos/${id}`, {
+      const response = await fetch(`https://todolist-h8sq.onrender.com/todos/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -101,7 +101,7 @@ const ListTodos = ({ refreshSignal }) => {
       setEditingError(null);
 
       const response = await fetch(
-        `http://localhost:5000/todos/${todo.todo_id}`,
+        `https://todolist-h8sq.onrender.com/todos/${todo.todo_id}`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
